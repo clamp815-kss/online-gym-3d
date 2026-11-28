@@ -197,3 +197,6 @@ input { user-select: text; -webkit-user-select: text; }
 
 .tag { display: inline-block; width: max-content; white-space: nowrap; }
 .nametag, .bubble { white-space: nowrap; }
+
+.tag { display: inline-block; width: max-content; white-space: nowrap; }
+.nametag, .bubble { white-space: nowrap; }
