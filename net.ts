@@ -4,6 +4,7 @@ export type PlayerState = {
   id: string;
   name: string;
   color: string;
+  hair: number;
   x: number;
   z: number;
   ry: number;
@@ -12,13 +13,13 @@ export type PlayerState = {
   t: number;
 };
 export type StateOut = { x: number; z: number; ry: number; mode: string; using: string | null };
-export type ChatMsg = { id: string; name: string; text: string; t: number };
+export type ChatMsg = { id: string; name: string; text: string; t: number; from?: string };
 type Handlers = {
   onPlayers: (p: Record<string, PlayerState>) => void;
   onChat: (m: ChatMsg) => void;
   onStatus: (s: string) => void;
 };
-type Me = { id: string; name: string; color: string };
+type Me = { id: string; name: string; color: string; hair: number };
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -61,7 +62,11 @@ export function connect(me: Me, h: Handlers) {
   }, 1000);
   return {
     send: (s: StateOut) => {
-      ch.send({ type: 'broadcast', event: 'state', payload: { ...s, id: me.id, name: me.name, color: me.color, t: Date.now() } });
+      ch.send({
+        type: 'broadcast',
+        event: 'state',
+        payload: { ...s, id: me.id, name: me.name, color: me.color, hair: me.hair, t: Date.now() },
+      });
     },
     chat: (m: ChatMsg) => {
       ch.send({ type: 'broadcast', event: 'chat', payload: m });
