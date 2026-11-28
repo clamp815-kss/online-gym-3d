@@ -194,3 +194,6 @@ input { user-select: text; -webkit-user-select: text; }
 }
 .app.touch .chat { bottom: calc(150px + var(--safe-bottom)); }
 .app.touch .actions { bottom: calc(22px + var(--safe-bottom)); }
+
+.tag { display: inline-block; width: max-content; white-space: nowrap; }
+.nametag, .bubble { white-space: nowrap; }
